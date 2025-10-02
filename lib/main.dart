@@ -14,7 +14,8 @@ class _MyAppState extends State<MyApp> {
 
   void _toggleTheme() {
     setState(() {
-      _themeMode = _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
+      _themeMode =
+      _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
     });
   }
 
@@ -55,7 +56,10 @@ class _MyAppState extends State<MyApp> {
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
                           width: 2,
-                          color: Theme.of(ctx).colorScheme.onSurface.withOpacity(0.2),
+                          color: Theme.of(ctx)
+                              .colorScheme
+                              .onSurface
+                              .withOpacity(0.2),
                         ),
                       ),
                     ),
@@ -112,6 +116,7 @@ class _HomePager extends StatefulWidget {
   final Future<void> Function(BuildContext) onPickColor;
 
   const _HomePager({
+    super.key,
     required this.themeMode,
     required this.onToggleTheme,
     required this.currentTextColor,
@@ -148,11 +153,13 @@ class _HomePagerState extends State<_HomePager> {
         controller: _controller,
         children: [
           FadingTextScreen(
+            title: "Ease In/Out (1s)",
             textColor: widget.currentTextColor,
             duration: const Duration(seconds: 1),
             curve: Curves.easeInOut,
           ),
           FadingTextScreen(
+            title: "Cubic (2.5s)",
             textColor: widget.currentTextColor,
             duration: const Duration(milliseconds: 2500),
             curve: Curves.easeInOutCubic,
@@ -225,7 +232,9 @@ class _FadingTextScreenState extends State<FadingTextScreen> {
               child: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  border: _showFrame ? Border.all(width: 3, color: onSurface) : null,
+                  border: _showFrame
+                      ? Border.all(width: 3, color: onSurface)
+                      : null,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: ClipRRect(
@@ -240,9 +249,8 @@ class _FadingTextScreenState extends State<FadingTextScreen> {
                         if (event == null) return child;
                         return const Center(child: CircularProgressIndicator());
                       },
-                      errorBuilder: (context, error, stack) => const Center(
-                        child: Icon(Icons.broken_image, size: 56),
-                      ),
+                      errorBuilder: (context, error, stack) =>
+                      const Center(child: Icon(Icons.broken_image, size: 56)),
                     ),
                   ),
                 ),
@@ -259,9 +267,6 @@ class _FadingTextScreenState extends State<FadingTextScreen> {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        heroTag: widget.title,
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        foregroundColor: Theme.of(context).colorScheme.onPrimary,
         onPressed: _toggleVisibility,
         label: const Text('Opacity'),
       ),
